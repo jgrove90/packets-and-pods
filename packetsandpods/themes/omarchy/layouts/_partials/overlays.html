@@ -1,0 +1,27 @@
+<dialog id="launcher" class="window overlay" data-index="{{ "index.json" | relURL }}" aria-label="Search">
+  {{ partial "window.html" "walker" }}
+  <input type="search" id="q" placeholder="{{ site.Params.search.placeholder | default "search posts…" }}" autocomplete="off" aria-label="Search posts">
+  <ul id="results" class="menu"></ul>
+</dialog>
+<dialog id="themes" class="window overlay" aria-label="Choose theme">
+  {{ partial "window.html" "omarchy-theme-set" }}
+  <ul class="menu">
+    {{ range slice "tokyo-night" "catppuccin" "solitude" "gruvbox" "nord" "everforest" "kanagawa" "matte-black" "rose-pine" }}
+      <li><button type="button" data-set-theme="{{ . }}">{{ replace . "-" " " }}</button></li>
+    {{ end }}
+  </ul>
+</dialog>
+<dialog id="help" class="window overlay" aria-label="Keyboard shortcuts">
+  {{ partial "window.html" "keybindings" }}
+  <dl class="keys">
+    <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>next / previous item, or scroll</dd>
+    <dt><kbd>enter</kbd></dt><dd>open</dd>
+    <dt><kbd>h</kbd></dt><dd>go back</dd>
+    <dt><kbd>g g</kbd> <kbd>G</kbd></dt><dd>top / bottom</dd>
+    <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>switch workspace</dd>
+    <dt><kbd>/</kbd> <kbd>ctrl k</kbd></dt><dd>search</dd>
+    <dt><kbd>t</kbd></dt><dd>themes</dd>
+    <dt><kbd>esc</kbd></dt><dd>close</dd>
+  </dl>
+</dialog>
+<dialog id="lightbox" aria-label="Image"><img alt=""></dialog>

@@ -1,0 +1,16 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{ with .Description | default .Summary | default site.Params.description }}<meta name="description" content="{{ . | plainify | htmlUnescape | truncate 160 }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+{{ range .AlternativeOutputFormats }}{{ if eq .Name "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}{{ end }}
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+<link rel="preload" href="{{ "fonts/jetbrains-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("omarchy-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+{{ $fonts := resources.Get "css/fonts.css" | resources.ExecuteAsTemplate "css/fonts.tmpl.css" . }}
+{{ $css := slice $fonts (resources.Get "css/themes.css") (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/omarchy.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ $js := resources.Get "js/main.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>

@@ -170,6 +170,17 @@ ignoreErrors = ["error-remote-getjson", "error-missing-instagram-accesstoken"]
 
 
 
+  # Omarchy theme: palette new visitors see first
+  # ["tokyo-night", "catppuccin", "solitude", "gruvbox", "nord", "everforest", "kanagawa", "matte-black", "rose-pine"]
+  [params.omarchy]
+    theme = "kanagawa"
+    # pixel snow falls once per visit between these dates (MM-DD, inclusive, every year)
+    [params.omarchy.snow]
+      enable = true
+      from = "12-01"
+      until = "12-26"
+      seconds = 10
+
   # Header config
 
   [params.header]

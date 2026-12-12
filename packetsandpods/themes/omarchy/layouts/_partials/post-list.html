@@ -1,0 +1,13 @@
+{{ $fmt := site.Params.dateFormat | default "2006-01-02" }}
+<ul class="posts">
+  {{ range . }}
+  <li>
+    <a href="{{ .RelPermalink }}" data-item>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $fmt }}</time>
+      <span class="name">{{ .Title }}</span>
+      {{ with .Params.summary | default .Summary }}<span class="desc">{{ . | plainify | htmlUnescape | truncate 180 }}</span>{{ end }}
+      {{ with .Params.tags }}<span class="chips">{{ range . }}<i>#{{ lower . }}</i> {{ end }}</span>{{ end }}
+    </a>
+  </li>
+  {{ end }}
+</ul>

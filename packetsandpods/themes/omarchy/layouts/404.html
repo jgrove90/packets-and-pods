@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="window narrow">
+  {{ partial "window.html" "bash" }}
+  <div class="body">
+    <p><span class="prompt">❯</span> cd <span id="path">/that/page</span></p>
+    <p>bash: cd: no such file or directory <strong>(404)</strong></p>
+    <p><span class="prompt">❯</span> <a href="{{ "/" | relURL }}" data-item>cd ~</a><span class="cursor"></span></p>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,23 @@
+.highlight{position:relative;border:1px solid var(--line);background:var(--surface)}
+.highlight pre,.prose>pre{overflow-x:auto;padding:.8rem 1rem;font-size:13px;line-height:1.6;tab-size:4}
+.prose>pre{background:var(--surface);border:1px solid var(--line)}
+pre code{font-family:"JBM",ui-monospace,monospace}
+.chroma .lntable{border-spacing:0;width:100%;display:block;overflow-x:auto}
+.chroma .lntable tbody,.chroma .lntable tr{display:flex}
+.chroma .lntd{display:block;border:0;padding:0}
+.chroma .lntd:first-child{flex:none;user-select:none;color:var(--muted);opacity:.6}
+.chroma .lntd:first-child pre{padding-right:0}
+.chroma .lntd:last-child{flex:1;min-width:0}
+.chroma .ln,.chroma .lnt{margin-right:.5rem;color:var(--muted)}
+.chroma .line{display:flex}
+.chroma .hl{background:var(--line)}
+.chroma :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.ow){color:var(--magenta)}
+.chroma :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss){color:var(--string)}
+.chroma :is(.m,.mb,.mf,.mh,.mi,.il,.mo,.no,.l,.ld){color:var(--yellow)}
+.chroma :is(.c,.ch,.cm,.c1,.cs,.cp,.cpf){color:var(--muted);font-style:italic}
+.chroma :is(.nf,.fm,.nc,.nn,.nd){color:var(--accent)}
+.chroma :is(.nt,.na,.nv,.vc,.vg,.vi){color:var(--cyan)}
+.chroma :is(.nb,.bp,.o){color:var(--accent2)}
+.chroma :is(.err,.gd){color:var(--red)}
+.chroma .gi{color:var(--green)}
+.chroma .gp{color:var(--muted);user-select:none}

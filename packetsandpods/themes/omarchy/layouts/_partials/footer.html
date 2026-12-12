@@ -1,0 +1,6 @@
+<footer class="foot">
+  <span>© {{ with site.Params.footer.since }}{{ if lt (int .) now.Year }}{{ . }}–{{ end }}{{ end }}{{ now.Year }} {{ site.Params.author.name }}</span>
+  {{ with site.Params.footer.license }}<span>{{ . | safeHTML }}</span>{{ end }}
+  {{ with site.Params.footer.custom }}<span>{{ . | safeHTML }}</span>{{ end }}
+  <span>built with hugo {{ hugo.Version }}</span>
+</footer>

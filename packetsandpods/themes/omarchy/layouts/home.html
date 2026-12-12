@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Params.hiddenFromHomePage" "!=" true }}
+{{ $pager := .Paginate $posts (site.Params.home.posts.paginate | default 6) }}
+{{ $name := site.Params.header.title.name | default site.Title }}
+{{ if eq $pager.PageNumber 1 }}
+<div class="tiles">
+  <section class="window">
+    {{ partial "window.html" "fastfetch" }}
+    <div class="body">
+      {{ partial "logo.html" $name }}
+      {{ with site.Params.home.profile.subtitle }}<p class="tagline"><span class="prompt">❯</span> {{ . | safeHTML }}<span class="cursor"></span></p>{{ end }}
+      <dl class="fetch">
+        <dt>user</dt><dd>{{ site.Params.author.name }}</dd>
+        <dt>host</dt><dd>{{ (urls.Parse site.BaseURL).Host }}</dd>
+        <dt>posts</dt><dd>{{ len site.RegularPages }}</dd>
+        {{ with site.Params.footer.since }}<dt>since</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with site.Params.description }}<dt>about</dt><dd>{{ . }}</dd>{{ end }}
+      </dl>
+      <p class="links">
+        {{ with site.Params.social.GitHub }}<a href="https://github.com/{{ . }}" rel="me">github</a>{{ end }}
+        {{ with site.Params.social.Linkedin }}<a href="https://www.linkedin.com/in/{{ . }}" rel="me">linkedin</a>{{ end }}
+        {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">rss</a>{{ end }}
+      </p>
+      <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+  {{ with site.Taxonomies.tags }}
+  <aside class="window">
+    {{ partial "window.html" "btop — tags" }}
+    <div class="body">
+      {{ $top := first 8 .ByCount }}
+      {{ $max := (index $top 0).Count }}
+      <ul class="meter">
+        {{ range $top }}
+        <li><a href="{{ .Page.RelPermalink }}"><span>{{ lower .Page.Title }}</span><meter min="0" max="{{ $max }}" value="{{ .Count }}"></meter><b>{{ .Count }}</b></a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </aside>
+  {{ end }}
+</div>
+{{ end }}
+<section class="window">
+  {{ partial "window.html" "~/posts — ls -lt" }}
+  <div class="body">
+    {{ partial "post-list.html" $pager.Pages }}
+    {{ partial "pager.html" $pager }}
+  </div>
+</section>
+{{ end }}

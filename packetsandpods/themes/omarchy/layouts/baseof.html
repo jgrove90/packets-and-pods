@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}" data-theme="{{ site.Params.omarchy.theme | default "tokyo-night" }}"
+{{- with site.Params.omarchy.snow }}{{ if .enable }} data-snow="{{ .from | default "12-01" }} {{ .until | default "12-26" }} {{ .seconds | default 10 }}"{{ end }}{{ end }}>
+<head>{{ partial "head.html" . }}</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  {{ partial "bar.html" . }}
+  <main id="main" class="desktop">{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+  {{ partial "overlays.html" . }}
+</body>
+</html>

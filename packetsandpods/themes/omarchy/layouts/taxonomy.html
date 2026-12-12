@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="window">
+  {{ partial "window.html" (printf "tree ~/%s" (lower .Title)) }}
+  <div class="body">
+    <h1>{{ .Title }}</h1>
+    <ul class="terms">
+      {{ range .Data.Terms.Alphabetical }}
+      <li><a href="{{ .Page.RelPermalink }}" data-item>{{ lower .Page.Title }} <b>{{ .Count }}</b></a></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

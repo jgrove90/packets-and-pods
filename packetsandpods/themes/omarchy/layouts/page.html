@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $fmt := site.Params.dateFormat | default "2006-01-02" }}
+{{ $toc := and (ne .Params.toc false) (in .TableOfContents "<li") }}
+<div class="reader{{ if $toc }} has-toc{{ end }}">
+  <article class="window">
+    {{ partial "window.html" (printf "nvim ~/%s/%s.md" (.Section | default "pages") (path.Base .RelPermalink)) }}
+    <div class="body">
+      <header class="post-head">
+        <h1>{{ .Title }}</h1>
+        <p class="meta">
+          {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $fmt }}</time> · {{ end }}{{ .ReadingTime }} min · {{ .WordCount }} words{{ if .Draft }} · <strong>draft</strong>{{ end }}
+        </p>
+        <p class="chips">
+          {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">[{{ lower .LinkTitle }}]</a> {{ end }}
+          {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ lower .LinkTitle }}</a> {{ end }}
+        </p>
+      </header>
+      {{ with .Params.featuredImage }}<img class="featured zoom" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="">{{ end }}
+      <div class="prose">{{ .Content }}</div>
+      <nav class="siblings" aria-label="Adjacent posts">
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>← older</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>newer →</small>{{ .Title }}</a>{{ end }}
+      </nav>
+    </div>
+    <div class="statusline" aria-hidden="true"><b>NORMAL</b><span>{{ path.Base .RelPermalink }}.md</span><span id="progress">0%</span></div>
+  </article>
+  {{ if $toc }}
+  <aside class="window toc">
+    {{ partial "window.html" "outline" }}
+    <div class="body">{{ .TableOfContents }}</div>
+  </aside>
+  {{ end }}
+</div>
+{{ end }}

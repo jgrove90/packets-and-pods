@@ -1,0 +1,4 @@
+name = "Omarchy"
+description = "A tiling-window, terminal-flavoured Hugo theme inspired by Omarchy."
+min_version = "0.156.0"
+tags = ["blog", "dark", "minimal", "terminal"]

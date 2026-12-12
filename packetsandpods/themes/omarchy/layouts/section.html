@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $pager := .Paginate .Pages (site.Params.section.paginate | default 20) }}
+<section class="window">
+  {{ partial "window.html" (printf "~/%s — ls -lt" (lower .Title)) }}
+  <div class="body">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ partial "post-list.html" $pager.Pages }}
+    {{ partial "pager.html" $pager }}
+  </div>
+</section>
+{{ end }}

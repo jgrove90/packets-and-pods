@@ -1,0 +1,5 @@
+{{- $docs := slice -}}
+{{- range where site.RegularPages "Params.hiddenFromSearch" "!=" true -}}
+  {{- $docs = $docs | append (dict "title" .Title "url" .RelPermalink "tags" (.Params.tags | default slice) "text" (.Plain | truncate (site.Params.search.contentLength | default 4000))) -}}
+{{- end -}}
+{{- $docs | jsonify -}}

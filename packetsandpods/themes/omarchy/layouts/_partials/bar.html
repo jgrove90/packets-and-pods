@@ -1,0 +1,16 @@
+<header class="bar">
+  <nav class="workspaces" aria-label="Main">
+    <a href="{{ "/" | relURL }}" data-ws="1"{{ if .IsHome }} aria-current="page"{{ end }}><b>1</b><span>home</span></a>
+    {{ range $i, $m := site.Menus.main }}
+      {{ $active := hasPrefix $.RelPermalink ($m.URL | relURL) }}
+      {{ if and (eq $.Kind "page") (eq $m.Identifier $.Section) }}{{ $active = true }}{{ end }}
+      <a href="{{ $m.URL | relURL }}" data-ws="{{ add $i 2 }}"{{ if $active }} aria-current="page"{{ end }}><b>{{ add $i 2 }}</b><span>{{ $m.Name | lower }}</span></a>
+    {{ end }}
+  </nav>
+  <time class="clock" id="clock"></time>
+  <div class="tray">
+    <button type="button" data-open="launcher" title="Search ( / )">search <kbd>/</kbd></button>
+    <button type="button" data-open="themes" title="Theme (t)">theme <kbd>t</kbd></button>
+    <button type="button" data-open="help" title="Keys (?)"><kbd>?</kbd></button>
+  </div>
+</header>
