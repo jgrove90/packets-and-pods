@@ -2,7 +2,7 @@
 title: "Goodbye Hypervisor: Moving My Talos Homelab to Bare Metal"
 date: 2026-12-06T20:00:00-07:00
 lastmod: 2026-12-06T20:00:00-07:00
-draft: true
+draft: false
 summary: "Rebuilding a three-node Talos homelab from Proxmox VMs onto bare metal with Terraform, Image Factory and SecureBoot: the final config and everything that went sideways."
 
 tags: ["Kubernetes", "Talos", "Terraform"]
